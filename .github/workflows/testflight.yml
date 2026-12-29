@@ -20,7 +20,7 @@ on:
         default: "1"
 
 concurrency:
-  group: testflight
+  group: testflight-${{ inputs.runner || 'macos-15' }}
   cancel-in-progress: false
 
 jobs:
