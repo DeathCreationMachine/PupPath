@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "GitHub-hosted macOS runner label (e.g. macos-15, macos-15-intel, macos-26)"
+        required: false
+        default: "macos-15"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ${{ inputs.runner || 'macos-15' }}
+    timeout-minutes: 45
+    env:
+      SIM_SIGNING: CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER=
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          latest=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$latest" ]; then sudo xcode-select -s "$latest"; fi
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.zip
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP/xcodegen"
+          echo "$RUNNER_TEMP/xcodegen/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Pick simulator
+        id: sim
+        run: python3 Scripts/pick_simulator.py "iPhone 17 Pro Max" "iPhone 16 Pro Max" >> "$GITHUB_OUTPUT"
+
+      - name: Build for testing (Debug, simulator)
+        run: |
+          set -o pipefail
+          mkdir -p ci-artifacts
+          xcodebuild build-for-testing -project PupPath.xcodeproj -scheme PupPath -configuration Debug \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath DerivedData $SIM_SIGNING \
+            2>&1 | tee ci-artifacts/build.log | grep -E "error:|warning: .*(Sendable|isolat|concurren)|TEST BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "TEST BUILD SUCCEEDED" ci-artifacts/build.log
+
+      - name: Run unit tests (${{ steps.sim.outputs.name }})
+        run: |
+          set -o pipefail
+          xcrun simctl boot "${{ steps.sim.outputs.id }}" || true
+          xcodebuild test-without-building -project PupPath.xcodeproj -scheme PupPath \
+            -destination "id=${{ steps.sim.outputs.id }}" -derivedDataPath DerivedData \
+            -only-testing:PupPathTests \
+            -resultBundlePath TestResults.xcresult -parallel-testing-enabled NO \
+            2>&1 | tee ci-artifacts/test.log | grep -E "Test (Case|Suite)|passed|failed|error:|\*\* TEST" || true
+          grep -Eq "\*\* TEST (EXECUTE )?SUCCEEDED \*\*" ci-artifacts/test.log
+
+      - name: Upload logs & results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-results
+          path: ci-artifacts
+          retention-days: 7
