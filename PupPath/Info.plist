@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>WagPath</string>
+	<string>PoppyPup</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -32,7 +32,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>WagPath can keep a photo of your dog on this iPhone. The photo stays on the device.</string>
+	<string>PoppyPup can keep a photo of your dog on this iPhone. The photo stays on the device.</string>
 	<key>RC_API_KEY</key>
 	<string>REPLACE_WITH_REVENUECAT_PUBLIC_KEY</string>
 	<key>UIApplicationSceneManifest</key>

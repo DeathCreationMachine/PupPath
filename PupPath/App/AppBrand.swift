@@ -3,7 +3,9 @@ import Foundation
 /// Single Swift source for the user-facing app name and store links.
 /// Keep `project.yml` / Info.plist `CFBundleDisplayName` in sync when renaming.
 enum AppBrand {
-    static let displayName = "WagPath"
+    /// Localized: "PoppyPup" in English, "بوبي بوب" in Arabic.
+    static var displayName: String { String(localized: "app.name") }
+    static let mascotName = "Poppy"
     static let supportEmail = "squidsaifsupport@gmail.com"
     static let copyright = "© SQUiDSAiF"
     static let privacyURL = URL(string: "https://deathcreationmachine.github.io/PupPath/privacy.html")!

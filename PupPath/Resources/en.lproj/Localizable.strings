@@ -1,9 +1,10 @@
+"app.name" = "PoppyPup";
 "tab.today" = "Today";
 "tab.path" = "Path";
 "tab.tools" = "Tools";
 "tab.tricks" = "Tricks";
 "tab.settings" = "Settings";
-"onboard.tagline" = "A warm 30-day path of tiny lessons, treats, and happy paws.";
+"onboard.tagline" = "Hi, I'm Poppy! Let's walk a warm 30-day path of tiny lessons, treats, and happy paws.";
 "onboard.nameTitle" = "What is your dog's name?";
 "onboard.namePlaceholder" = "Puppy name";
 "onboard.photoTitle" = "Add a photo if you like";
@@ -123,6 +124,6 @@
 "settings.about" = "About";
 "settings.support" = "Support";
 "settings.terms" = "Terms";
-"settings.disclaimer" = "WagPath is a training helper, not veterinary advice. Ask a vet or qualified trainer for pain, panic, or aggression.";
+"settings.disclaimer" = "PoppyPup is a training helper, not veterinary advice. Ask a vet or qualified trainer for pain, panic, or aggression.";
 "notify.lesson" = "Time for a short lesson with %@.";
 "notify.potty" = "%@ may need a potty break.";

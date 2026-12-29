@@ -3,12 +3,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EN = {
+    "app.name": "PoppyPup",
     "tab.today": "Today",
     "tab.path": "Path",
     "tab.tools": "Tools",
     "tab.tricks": "Tricks",
     "tab.settings": "Settings",
-    "onboard.tagline": "A warm 30-day path of tiny lessons, treats, and happy paws.",
+    "onboard.tagline": "Hi, I'm Poppy! Let's walk a warm 30-day path of tiny lessons, treats, and happy paws.",
     "onboard.nameTitle": "What is your dog's name?",
     "onboard.namePlaceholder": "Puppy name",
     "onboard.photoTitle": "Add a photo if you like",
@@ -128,18 +129,19 @@ EN = {
     "settings.about": "About",
     "settings.support": "Support",
     "settings.terms": "Terms",
-    "settings.disclaimer": "WagPath is a training helper, not veterinary advice. Ask a vet or qualified trainer for pain, panic, or aggression.",
+    "settings.disclaimer": "PoppyPup is a training helper, not veterinary advice. Ask a vet or qualified trainer for pain, panic, or aggression.",
     "notify.lesson": "Time for a short lesson with %@.",
     "notify.potty": "%@ may need a potty break.",
 }
 
 AR = {
+    "app.name": "بوبي بوب",
     "tab.today": "اليوم",
     "tab.path": "المسار",
     "tab.tools": "الأدوات",
     "tab.tricks": "الحيل",
     "tab.settings": "الإعدادات",
-    "onboard.tagline": "مسار دافئ لثلاثين يومًا من دروس قصيرة ومكافآت وأقدام سعيدة.",
+    "onboard.tagline": "مرحبًا، أنا بوبي! لنمشِ معًا مسارًا دافئًا لثلاثين يومًا من دروس قصيرة ومكافآت وأقدام سعيدة.",
     "onboard.nameTitle": "ما اسم كلبك؟",
     "onboard.namePlaceholder": "اسم الجرو",
     "onboard.photoTitle": "أضف صورة إن أحببت",
@@ -259,7 +261,7 @@ AR = {
     "settings.about": "حول",
     "settings.support": "الدعم",
     "settings.terms": "الشروط",
-    "settings.disclaimer": "WagPath مساعد تدريب وليس نصيحة بيطرية. اسأل طبيبًا أو مدربًا مؤهلًا عند الألم أو الذعر أو العدوان.",
+    "settings.disclaimer": "بوبي بوب مساعد تدريب وليس نصيحة بيطرية. اسأل طبيبًا أو مدربًا مؤهلًا عند الألم أو الذعر أو العدوان.",
     "notify.lesson": "حان وقت درس قصير مع %@.",
     "notify.potty": "قد يحتاج %@ إلى استراحة حمام.",
 }
@@ -274,11 +276,11 @@ def write(lang: str, table: dict):
     folder.mkdir(parents=True, exist_ok=True)
     lines = [f'"{key}" = "{escape(table[key])}";' for key in EN]
     (folder / "Localizable.strings").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    display = "WagPath"
+    display = "PoppyPup" if lang == "en" else "بوبي بوب"
     photo = (
-        "WagPath can keep a photo of your dog on this iPhone. The photo stays on the device."
+        "PoppyPup can keep a photo of your dog on this iPhone. The photo stays on the device."
         if lang == "en"
-        else "يمكن لـ WagPath حفظ صورة كلبك على هذا الآيفون. تبقى الصورة على الجهاز."
+        else "يمكن لتطبيق بوبي بوب حفظ صورة كلبك على هذا الآيفون. تبقى الصورة على الجهاز."
     )
     info = (
         f'"CFBundleDisplayName" = "{display}";\n'

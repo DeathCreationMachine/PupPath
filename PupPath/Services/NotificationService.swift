@@ -2,8 +2,8 @@ import Foundation
 import UserNotifications
 
 enum NotificationService {
-    static let lessonID = "wagpath.lesson"
-    static let pottyPrefix = "wagpath.potty."
+    static let lessonID = "poppypup.lesson"
+    static let pottyPrefix = "poppypup.potty."
 
     static func requestPermission() async -> Bool {
         do {

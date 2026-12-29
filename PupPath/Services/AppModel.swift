@@ -11,15 +11,15 @@ final class AppModel {
     var celebration: CelebrationState?
     var language: AppLanguage = LanguageSettings.current()
     var appearance: AppearanceMode = AppearanceMode.stored()
-    var soundsEnabled: Bool = UserDefaults.standard.object(forKey: "wagpath.sounds") as? Bool ?? true
-    var hapticsEnabled: Bool = UserDefaults.standard.object(forKey: "wagpath.haptics") as? Bool ?? true
-    var treatCount: Int = UserDefaults.standard.integer(forKey: "wagpath.treats")
-    var clickCount: Int = UserDefaults.standard.integer(forKey: "wagpath.clicks")
-    var lessonReminderOn: Bool = UserDefaults.standard.bool(forKey: "wagpath.lessonReminder")
-    var pottyReminderOn: Bool = UserDefaults.standard.bool(forKey: "wagpath.pottyReminder")
-    var lessonHour: Int = UserDefaults.standard.object(forKey: "wagpath.lessonHour") as? Int ?? 18
-    var lessonMinute: Int = UserDefaults.standard.object(forKey: "wagpath.lessonMinute") as? Int ?? 0
-    var didFinishOnboarding: Bool = UserDefaults.standard.bool(forKey: "wagpath.onboarded")
+    var soundsEnabled: Bool = UserDefaults.standard.object(forKey: "poppypup.sounds") as? Bool ?? true
+    var hapticsEnabled: Bool = UserDefaults.standard.object(forKey: "poppypup.haptics") as? Bool ?? true
+    var treatCount: Int = UserDefaults.standard.integer(forKey: "poppypup.treats")
+    var clickCount: Int = UserDefaults.standard.integer(forKey: "poppypup.clicks")
+    var lessonReminderOn: Bool = UserDefaults.standard.bool(forKey: "poppypup.lessonReminder")
+    var pottyReminderOn: Bool = UserDefaults.standard.bool(forKey: "poppypup.pottyReminder")
+    var lessonHour: Int = UserDefaults.standard.object(forKey: "poppypup.lessonHour") as? Int ?? 18
+    var lessonMinute: Int = UserDefaults.standard.object(forKey: "poppypup.lessonMinute") as? Int ?? 0
+    var didFinishOnboarding: Bool = UserDefaults.standard.bool(forKey: "poppypup.onboarded")
     var pendingRating = false
 
     let purchases = PurchaseService()
@@ -117,7 +117,7 @@ final class AppModel {
         context.insert(dog)
         try? context.save()
         didFinishOnboarding = true
-        UserDefaults.standard.set(true, forKey: "wagpath.onboarded")
+        UserDefaults.standard.set(true, forKey: "poppypup.onboarded")
         showPaywall = true
     }
 
@@ -127,12 +127,12 @@ final class AppModel {
     }
 
     func persistSettings() {
-        UserDefaults.standard.set(soundsEnabled, forKey: "wagpath.sounds")
-        UserDefaults.standard.set(hapticsEnabled, forKey: "wagpath.haptics")
-        UserDefaults.standard.set(lessonReminderOn, forKey: "wagpath.lessonReminder")
-        UserDefaults.standard.set(pottyReminderOn, forKey: "wagpath.pottyReminder")
-        UserDefaults.standard.set(lessonHour, forKey: "wagpath.lessonHour")
-        UserDefaults.standard.set(lessonMinute, forKey: "wagpath.lessonMinute")
+        UserDefaults.standard.set(soundsEnabled, forKey: "poppypup.sounds")
+        UserDefaults.standard.set(hapticsEnabled, forKey: "poppypup.haptics")
+        UserDefaults.standard.set(lessonReminderOn, forKey: "poppypup.lessonReminder")
+        UserDefaults.standard.set(pottyReminderOn, forKey: "poppypup.pottyReminder")
+        UserDefaults.standard.set(lessonHour, forKey: "poppypup.lessonHour")
+        UserDefaults.standard.set(lessonMinute, forKey: "poppypup.lessonMinute")
         appearance.store()
     }
 
@@ -153,15 +153,15 @@ final class AppModel {
     }
 
     private func persistCounters() {
-        UserDefaults.standard.set(treatCount, forKey: "wagpath.treats")
-        UserDefaults.standard.set(clickCount, forKey: "wagpath.clicks")
+        UserDefaults.standard.set(treatCount, forKey: "poppypup.treats")
+        UserDefaults.standard.set(clickCount, forKey: "poppypup.clicks")
     }
 
     private func maybeAskForRating(day: Int) {
         guard !isDemo else { return }
         guard day >= 3 else { return }
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1"
-        let key = "wagpath.rated.\(version)"
+        let key = "poppypup.rated.\(version)"
         guard !UserDefaults.standard.bool(forKey: key) else { return }
         UserDefaults.standard.set(true, forKey: key)
         pendingRating = true
@@ -205,10 +205,10 @@ enum AppearanceMode: String, CaseIterable, Identifiable {
     }
 
     static func stored() -> AppearanceMode {
-        AppearanceMode(rawValue: UserDefaults.standard.string(forKey: "wagpath.appearance") ?? "system") ?? .system
+        AppearanceMode(rawValue: UserDefaults.standard.string(forKey: "poppypup.appearance") ?? "system") ?? .system
     }
 
     func store() {
-        UserDefaults.standard.set(rawValue, forKey: "wagpath.appearance")
+        UserDefaults.standard.set(rawValue, forKey: "poppypup.appearance")
     }
 }

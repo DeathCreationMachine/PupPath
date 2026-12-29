@@ -18,7 +18,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 }
 
 enum LanguageSettings {
-    static let storageKey = "wagpath.language"
+    static let storageKey = "poppypup.language"
 
     static func apply(_ language: AppLanguage) {
         if let code = language.localeIdentifier {

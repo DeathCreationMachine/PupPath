@@ -1,11 +1,11 @@
-# WagPath
+# PoppyPup
 
 Cute native iOS puppy and dog training app. Working bundle: `com.khalidsaif.puppath`.
 
-The home-screen name is **WagPath**. “Pup Path” is already used on the App Store by a puzzle game, and “PawPath” / “PupSteps” are taken by other dog apps. Change the display name in three synced places only: `project.yml` (`CFBundleDisplayName`), `PupPath/Info.plist`, and `AppBrand.displayName`.
+The home-screen name is **PoppyPup** (Arabic: **بوبي بوب**, from InfoPlist.strings). The mascot is Poppy. Change the display name in: `project.yml` (`CFBundleDisplayName`), `PupPath/Info.plist`, `Scripts/write_strings.py` (`app.name` + InfoPlist), then run the script.
 
-Recommended App Store listing name: `Puppy Training : WagPath`  
-Subtitle: `Potty, clicker and tricks`
+App Store name: `PoppyPup : Puppy Training` (ASC app 6853829312)  
+Subtitle: `30-Day Plan, Potty & Clicker`
 
 ## Build
 
