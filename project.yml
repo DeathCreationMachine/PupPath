@@ -1,0 +1,110 @@
+name: PupPath
+options:
+  bundleIdPrefix: com.khalidsaif
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+packages:
+  RevenueCat:
+    url: https://github.com/RevenueCat/purchases-ios
+    from: 5.14.0
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+targets:
+  PupPath:
+    type: application
+    platform: iOS
+    sources:
+      - path: PupPath
+        excludes:
+          - Info.plist
+    dependencies:
+      - package: RevenueCat
+        product: RevenueCat
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khalidsaif.puppath
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_NAME: PupPath
+        INFOPLIST_FILE: PupPath/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: PupPath/Info.plist
+      properties:
+        CFBundleDisplayName: WagPath
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations:
+          - en
+          - ar
+        ITSAppUsesNonExemptEncryption: false
+        LSRequiresIPhoneOS: true
+        LSApplicationCategoryType: public.app-category.lifestyle
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSPhotoLibraryUsageDescription: WagPath can keep a photo of your dog on this iPhone. The photo stays on the device.
+        RC_API_KEY: REPLACE_WITH_REVENUECAT_PUBLIC_KEY
+        CFBundleURLTypes: []
+  PupPathTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/UnitTests
+    dependencies:
+      - target: PupPath
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khalidsaif.puppath.tests
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+  PupPathUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: Tests/UITests
+    dependencies:
+      - target: PupPath
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.khalidsaif.puppath.uitests
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: PupPath
+schemes:
+  PupPath:
+    build:
+      targets:
+        PupPath: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - name: PupPathTests
+        - name: PupPathUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

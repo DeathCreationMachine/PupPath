@@ -1,0 +1,22 @@
+# Xcode
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+*.xcresult
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+build/
+.build/
+.swiftpm/
+Package.resolved
+*.p8
+*.mobileprovision
+*.p12
+.env
+.DS_Store
+ci-artifacts/
+screenshots-out/
+__pycache__/
+*.pyc
