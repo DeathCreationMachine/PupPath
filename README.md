@@ -23,7 +23,7 @@ GitHub Actions:
 
 ## Placeholders before release
 
-- `RC_API_KEY` in Info.plist is `REPLACE_WITH_REVENUECAT_PUBLIC_KEY`. Until a real `appl_` key is set, the paywall falls back to StoreKit.
+- RevenueCat project "PoppyPup : Puppy Training" (proj7f3706ed), public key set in Info.plist RC_API_KEY.
 - Create products `com.khalidsaif.puppath.pro.weekly`, `.yearly`, and `.lifetime`, entitlement `pro`.
 - Publish `docs/` with GitHub Pages so privacy, support, and terms URLs resolve.
 - Lessons are written guidance, not videos.

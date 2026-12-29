@@ -63,7 +63,7 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         NSPhotoLibraryUsageDescription: PoppyPup can keep a photo of your dog on this iPhone. The photo stays on the device.
-        RC_API_KEY: REPLACE_WITH_REVENUECAT_PUBLIC_KEY
+        RC_API_KEY: appl_JTZBmJYFsieVXsRhVyfYAdWkSdv
         CFBundleURLTypes: []
   PupPathTests:
     type: bundle.unit-test

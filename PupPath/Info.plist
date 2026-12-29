@@ -34,7 +34,7 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>PoppyPup can keep a photo of your dog on this iPhone. The photo stays on the device.</string>
 	<key>RC_API_KEY</key>
-	<string>REPLACE_WITH_REVENUECAT_PUBLIC_KEY</string>
+	<string>appl_JTZBmJYFsieVXsRhVyfYAdWkSdv</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
